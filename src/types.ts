@@ -1,7 +1,16 @@
+export interface Client {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+}
+
 export interface ServiceOrder {
   id: string;
-  clientName: string;
+  clientId?: string;
+  client_id?: string;
+  customerId?: string;
   deviceModel: string;
   defect: string;
-  status: 'aberto' | 'finalizado';
+  status: 'aberto' | 'open' | 'finalizado' | string;
 }
