@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Usuário do sistema (técnico/atendente) — quem faz login no iRepair.
+// A senha NUNCA é salva em texto puro: sempre passa por bcrypt antes de chegar aqui.
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+// Cliente da oficina (dono do aparelho que será consertado).
+model Client {
+  id            String         @id @default(uuid())
+  name          String
+  email         String
+  phone         String
+  serviceOrders ServiceOrder[]
+  createdAt     DateTime       @default(now())
+}
+
+// Ordem de serviço: o conserto em si.
+// deviceModel/defect ficam embutidos aqui (e não em uma tabela Device separada)
+// porque é assim que o front-end da Semana 6 já modela os dados — manter a
+// mesma forma evita ter que reescrever as telas de Clients/ServiceOrders do zero.
+model ServiceOrder {
+  id          String   @id @default(uuid())
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id])
+  deviceModel String
+  defect      String
+  status      String   @default("aberto") // "aberto" | "finalizado"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
