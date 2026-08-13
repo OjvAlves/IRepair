@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Variáveis de ambiente (segredos) — nunca commitar, em nenhuma parte do monorepo
+.env
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
